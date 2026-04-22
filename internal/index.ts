@@ -19,6 +19,7 @@ import { onboardRoutes, ensureGateway, refreshWindowsPath, killGatewayChildren }
 import { channelRoutes } from './routes/channels'
 import { cronRoutes } from './routes/cron'
 import { soulRoutes } from './routes/soul'
+import { signalRoutes } from './routes/signal'
 
 import pkg from '../package.json'
 import { loadConfig, getConfig, startConfigWatcher } from './config/index'
@@ -84,6 +85,7 @@ app.route('/api/onboard', onboardRoutes)
 app.route('/api/channels', channelRoutes)
 app.route('/api/cron', cronRoutes)
 app.route('/api/soul', soulRoutes)
+app.route('/api/signal', signalRoutes)
 
 // Error handling
 app.onError((err, c) => {

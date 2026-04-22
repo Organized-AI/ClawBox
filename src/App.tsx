@@ -6,6 +6,7 @@ import PluginsView from '@/components/PluginsView'
 import SkillsView from '@/components/SkillsView'
 import { CronView } from '@/components/CronView'
 import { SoulView } from '@/components/SoulView'
+import { SignalView } from '@/components/SignalView'
 import { Sidebar } from '@/components/sidebar'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { LanguageToggle } from '@/components/LanguageToggle'
@@ -17,9 +18,9 @@ import { useAppInit } from '@/hooks/useAppInit'
 import { useChatStore } from '@/store/chat'
 import { useTitleStore } from '@/store/titles'
 import { useAgentStore } from '@/store/agents'
-import { MessageCircle, Settings, Plug, Clock, Sparkles, Loader2, Wrench } from 'lucide-react'
+import { MessageCircle, Settings, Plug, Clock, Sparkles, Loader2, Wrench, Radar } from 'lucide-react'
 
-export type View = 'chat' | 'soul' | 'cron' | 'settings' | 'plugins' | 'skills'
+export type View = 'chat' | 'soul' | 'signal' | 'cron' | 'settings' | 'plugins' | 'skills'
 type OnboardTransitionStage = 'idle' | 'closing' | 'opening'
 
 const RECONFIGURE_SWITCH_DELAY_MS = 180
@@ -44,6 +45,7 @@ function App() {
   const navItems = [
     { id: 'chat' as View, icon: MessageCircle, label: t('nav.chat') },
     { id: 'soul' as View, icon: Sparkles, label: t('nav.soul') },
+    { id: 'signal' as View, icon: Radar, label: t('nav.signal') },
     { id: 'cron' as View, icon: Clock, label: t('nav.cron') },
     { id: 'plugins' as View, icon: Plug, label: t('nav.plugins') },
     { id: 'skills' as View, icon: Wrench, label: t('nav.skills') },
@@ -104,6 +106,7 @@ function App() {
     switch (currentView) {
       case 'chat': return <ChatView />
       case 'soul': return <SoulView />
+      case 'signal': return <SignalView />
       case 'cron': return <CronView />
       case 'plugins': return <PluginsView />
       case 'skills': return <SkillsView />
